@@ -2,22 +2,14 @@
 
 ## Introduction
 
-This project is a **Flask web application** for detecting brain tumors from MRI images using a deep learning model built with **PyTorch**. Users can upload MRI images through the app, and the model will classify them as either tumor or non-tumor. The goal of this project is to provide an intuitive interface for medical professionals to quickly identify potential brain tumors.
-
-### Dataset:
-- The dataset contains MRI images, divided into two categories: **tumor** and **non-tumor**.
-- Preprocessing techniques are applied to the dataset to ensure optimal model performance.
+This project is a **Flask web application** for detecting brain tumors from MRI images using a deep learning model built with **PyTorch**. Users can upload MRI images through the app, and the model will classify them as one of four categories: **None**, **Meningioma**, **Glioma**, and **Pitutary**. The goal of this project is to provide an intuitive interface for medical professionals to quickly identify potential brain tumors.
 
 ## Project Overview
 
 This end-to-end project consists of:
-1. **Data Loading**: Load MRI images for training, validation, and testing.
-2. **Data Preprocessing**: Apply normalization, resizing, and augmentation techniques.
-3. **Model Building**: Build a Convolutional Neural Network (CNN) using **PyTorch** to classify the MRI images.
-4. **Model Training**: Train the model on GPU (if available) to detect brain tumors.
-5. **Flask Web Application**: Develop a Flask app for user interaction, allowing image uploads for tumor detection.
-6. **Model Deployment**: Deploy the trained model within the Flask app.
-7. **Prediction**: Provide real-time predictions through the Flask web app.
+1. **Model Building**: Uses a **ResNet50** model using **PyTorch** to classify the MRI images.
+2. **Flask Web Application**: Develop a Flask app for user interaction, allowing image uploads for tumor detection.
+3. **Prediction**: Provide real-time predictions through the Flask web app.
 
 ## Model Download and Directory Structure
 
@@ -29,23 +21,14 @@ You can download the pretrained model from the following link:
 ```
 Brain-Tumor-Detection/
 │
-├── app/
-│   ├── static/                 # CSS, JS, and images for the Flask web app
-│   ├── templates/              # HTML templates for the Flask app
-│   └── app.py                  # Main Flask application
+├── models/                 # Directory for the pretrained model
+│   ├── bt_resnet50_model.pt # Pretrained PyTorch model (download required)
+│   └── README.md
 │
-├── model/
-│   └── brain_tumor_model.pth   # Pretrained PyTorch model
-│
-├── data/
-│   ├── train/                  # Training MRI images
-│   ├── test/                   # Testing MRI images
-│
-├── src/
-│   ├── dataset.py              # Script to load and preprocess the dataset
-│   ├── model.py                # CNN model architecture using PyTorch
-│   └── train.py                # Script to train the model
-│
+├── static/                 # CSS, JS, and images for the Flask web app
+├── templates/              # HTML templates for the Flask app
+├── Brain-Tumor-Test-Images/ # Sample images for testing
+├── app.py                  # Main Flask application
 ├── README.md                   # Project documentation
 └── requirements.txt            # List of required Python packages
 ```
@@ -76,14 +59,13 @@ pip install -r requirements.txt
 
 ### Step 3: Download the Pretrained Model
 
-Download the pretrained model from [this link](https://drive.google.com/file/d/1LJG_ITCWWtriLC5NPrWxIDwekWbhU_Rj/view?usp=sharing) and place it in the `model/` directory as `brain_tumor_model.pth`.
+Download the pretrained model from [this link](https://drive.google.com/file/d/1LJG_ITCWWtriLC5NPrWxIDwekWbhU_Rj/view?usp=sharing) and place it in the `models/` directory as `bt_resnet50_model.pt`.
 
 ### Step 4: Running the Flask App
 
-To start the Flask web app, navigate to the `app/` directory and run the `app.py` file:
+To start the Flask web app, run the `app.py` file:
 
 ```bash
-cd app/
 python app.py
 ```
 
@@ -92,35 +74,20 @@ The app will be hosted at `http://127.0.0.1:5000/`. You can open the URL in your
 ## Flask Web Application Features
 
 - **Image Upload**: Users can upload MRI images through the web interface.
-- **Tumor Detection**: The uploaded image is fed into the model to predict whether a tumor is present.
-- **Result Display**: The result is displayed on the same page with either a "Tumor" or "Non-Tumor" label.
+- **Tumor Detection**: The uploaded image is fed into the model to predict the type of tumor.
+- **Result Display**: The result is displayed on the same page.
 
 ## Model Architecture
 
-The model used in this project is a **Convolutional Neural Network (CNN)** built using **PyTorch**. The architecture has been optimized for image classification tasks and consists of several layers:
-
-### Key Layers:
-- **Convolutional Layers**: For feature extraction from MRI images.
-- **Max Pooling Layers**: For downsampling and reducing spatial dimensions.
-- **Fully Connected Layers**: For classification.
-- **Softmax Activation**: To produce the output probability of each class (Tumor/Non-Tumor).
+The model used in this project is a **ResNet50** (Residual Network) built using **PyTorch**, initialized with ImageNet weights and fine-tuned for brain tumor classification.
 
 ## Data Preprocessing
 
-To ensure the CNN model performs optimally, the following preprocessing steps are applied:
-- **Grayscale Conversion**: All MRI images are converted to grayscale.
-- **Resizing**: Images are resized to 64x64 pixels for uniformity.
-- **Normalization**: Each pixel value is normalized to a range of [0, 1].
-- **Data Augmentation**: Techniques like random rotation, flipping, and zooming are applied to expand the dataset and prevent overfitting.
-
-## Conclusion
-
-This Flask web app provides an end-to-end solution for detecting brain tumors using MRI images. With a simple user interface and a powerful backend, it can serve as a diagnostic tool for medical professionals. The project can be further enhanced by incorporating additional data, improving model accuracy, or deploying the app to a cloud platform like Heroku.
+To ensure the model performs optimally, the following preprocessing steps are applied:
+- **Resizing**: Images are resized to 512x512 pixels.
+- **Conversion to Tensor**: Images are converted to PyTorch tensors.
 
 ## Future Enhancements
 
 - **Integration with Cloud Platforms**: Deploy the app on Heroku or AWS for wider accessibility.
 - **Mobile Application**: Develop a mobile app to upload MRI images and get predictions on the go.
-- **Transfer Learning**: Incorporate pre-trained models like ResNet to further improve accuracy.
-
----

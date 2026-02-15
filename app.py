@@ -60,7 +60,7 @@ resnet_model.eval()
 
 def preprocess_image(image_bytes):
   transform = Compose([Resize((512, 512)), ToTensor()])
-  img = Image.open(BytesIO(image_bytes))
+  img = Image.open(BytesIO(image_bytes)).convert('RGB')
   return transform(img).unsqueeze(0)
 
 def get_prediction(image_bytes):
@@ -82,7 +82,7 @@ def uimg():
         file = flask.request.files['file']
         img_bytes = file.read()   
         class_id, class_name = get_prediction(img_bytes)
-        return(flask.render_template('pred.html',result = class_name,file = file))   
+        return(flask.render_template('pred.html',result = class_name))
       
 @app.errorhandler(500)
 def server_error(error):
