@@ -9,8 +9,15 @@
  <body> 
 <h1 class="h1 fw-bold text-center text-uppercase shadow py-2 my-1 px-1 mx-1 bg-primary text-white">Brain Tumor DETECTION</h1>
 <div class="container my-1 p-2 d-flex justify-content-center">
-<div class="w-50 mt-3 p-3 mb-2 border rounded shadow">
-<p>you have {{result}} tumor. click <a href="" class="nav-link"></a></p>
+<div class="w-50 mt-3 p-3 mb-2 border rounded shadow text-center">
+    {% if result == 'None' %}
+        <h3 class="text-success">No Tumor Detected</h3>
+    {% else %}
+        <h3 class="text-danger">Tumor Detected: {{ result }}</h3>
+    {% endif %}
+    <div class="mt-3">
+        <a href="/uimg" class="btn btn-primary">Try Another Image</a>
+    </div>
 </div>
 </div>
 </body>
